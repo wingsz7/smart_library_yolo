@@ -12,17 +12,20 @@ linkUnderline = false
 
 [theme.light]
 primaryColor = "#1D4ED8"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F8FAFC"
-textColor = "#0F172A"
-borderColor = "#E2E8F0"
-dataframeHeaderBackgroundColor = "#F1F5F9"
-dataframeHeaderTextColor = "#0F172A"
+backgroundColor = "#FAF6EE"
+secondaryBackgroundColor = "#F3EDE0"
+textColor = "#1C1917"
+borderColor = "#DDD3C0"
+dataframeHeaderBackgroundColor = "#EAE2D2"
+dataframeHeaderTextColor = "#1C1917"
+greenColor = "#16A34A"
+redColor = "#DC2626"
 
 [theme.light.sidebar]
-backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#FFFFFF"
-borderColor = "#E2E8F0"
+backgroundColor = "#F3EDE0"
+secondaryBackgroundColor = "#FAF6EE"
+textColor = "#1C1917"
+borderColor = "#DDD3C0"
 
 [theme.dark]
 primaryColor = "#3B82F6"
@@ -31,9 +34,12 @@ secondaryBackgroundColor = "#111827"
 textColor = "#F1F5F9"
 borderColor = "#1E293B"
 dataframeHeaderBackgroundColor = "#1E293B"
-dataframeHeaderTextColor = "#F8FAFC"
+dataframeHeaderTextColor = "#F1F5F9"
+greenColor = "#16A34A"
+redColor = "#DC2626"
 
 [theme.dark.sidebar]
-backgroundColor = "#0F172A"
-secondaryBackgroundColor = "#1E293B"
+backgroundColor = "#111827"
+secondaryBackgroundColor = "#0B1120"
+textColor = "#F1F5F9"
 borderColor = "#1E293B"

@@ -66,7 +66,8 @@ def build_floorplan_image(
     """Menggambar denah posisi kursi yang ringan untuk pembaruan real-time."""
     canvas_w = 560
     canvas_h = 380
-    img = np.full((canvas_h, canvas_w, 3), 248, dtype=np.uint8)
+    # Latar warm surface (#F3EDE0) agar menyatu dengan tema Stitch
+    img = np.full((canvas_h, canvas_w, 3), (243, 237, 224), dtype=np.uint8)
 
     pad = 24
     usable_w = canvas_w - 2 * pad
@@ -98,7 +99,7 @@ def build_floorplan_image(
             (max(cx - 12, x1 + 4), max(cy - 4, y1 + 16)),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.5,
-            (15, 23, 42),
+            (28, 25, 23),
             2,
         )
         cv2.putText(
@@ -236,8 +237,9 @@ def main() -> None:
     db.sync_seats(base_seats)
     seat_codes = [s.seat_id for s in base_seats]
 
-    # Sidebar ringkas & terstruktur
-    st.sidebar.header("Kontrol kamera", anchor=False)
+    # Sidebar ringkas & terstruktur (mengikuti desain Stitch)
+    st.sidebar.subheader("Kontrol kamera", anchor=False)
+    st.sidebar.caption("Panel operator")
     source_type = st.sidebar.segmented_control(
         "Sumber video",
         options=["Webcam", "File video"],
@@ -262,16 +264,18 @@ def main() -> None:
         st.session_state.monitoring = False
         st.rerun()
 
-    with st.sidebar.expander("Pengaturan deteksi", icon=":material/tune:"):
+    with st.sidebar.expander("Pengaturan", icon=":material/tune:"):
         model_options = list_models()
         model_path = st.selectbox("Model YOLO (CPU)", model_options, index=0)
         conf_threshold = st.slider("Confidence", 0.1, 0.9, 0.3, 0.05)
         imgsz = st.select_slider("Resolusi deteksi", options=[320, 416, 480, 640], value=480)
-        frame_skip = st.slider("Proses tiap N frame", 1, 5, 2, 1)
-        match_method = st.selectbox("Metode pencocokan", ["overlap", "center", "bottom_center"])
+        frame_skip = st.slider("Frame skip", 1, 5, 2, 1)
+        match_method = st.selectbox("Metode ROI", ["overlap", "center", "bottom_center"])
         overlap_threshold = st.slider("Overlap minimum", 0.05, 0.6, 0.25, 0.05)
         occupied_debounce = st.number_input("Debounce terisi (detik)", 0.0, 10.0, 2.5, 0.5)
         empty_debounce = st.number_input("Debounce kosong (detik)", 0.0, 30.0, 3.0, 0.5)
+
+    st.sidebar.caption("Konfigurasi denah: `config/seats.json`")
 
     # Ringkasan metrik
     metrics_placeholder = st.empty()
@@ -282,10 +286,12 @@ def main() -> None:
         with st.container(border=True):
             st.subheader("Tampilan kamera", anchor=False)
             video_placeholder = st.empty()
+            st.caption("Kotak biru: deteksi `person` · Hijau: ROI kosong · Merah: ROI terisi")
     with col_map:
         with st.container(border=True):
             st.subheader("Denah posisi kursi", anchor=False)
             floorplan_placeholder = st.empty()
+            st.caption(":green-badge[Kosong] :red-badge[Terisi]")
 
     # Bagian bawah memakai tabs agar rapi
     tab_history, tab_stats = st.tabs(
